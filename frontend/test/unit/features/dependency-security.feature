@@ -42,3 +42,8 @@ Feature: Dependency security version checks
     Given I read the package-lock.json
     When I look up the version of "brace-expansion" under "node_modules/glob/node_modules/brace-expansion"
     Then the version should not equal "5.0.5"
+
+  Scenario: the direct basic-ftp dependency is patched to at least 6.2.4
+    Given I read the package-lock.json
+    When I look up the version of "basic-ftp" under "node_modules/basic-ftp"
+    Then the version should be at least "6.2.4"
