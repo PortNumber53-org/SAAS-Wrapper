@@ -13,15 +13,9 @@ Feature: Dependency security version checks
     When I look up the version of "react-router-dom" under "node_modules/react-router-dom"
     Then the version should not equal "6.30.4"
 
-  Scenario: ip-address is patched to at least 10.4.0
+  Scenario: Any installed copy of ip-address is patched
     Given I read the package-lock.json
-    When I look up the version of "ip-address" under "node_modules/ip-address"
-    Then the version should be at least "10.4.0"
-
-  Scenario: ip-address is not the vulnerable 10.1.0
-    Given I read the package-lock.json
-    When I look up the version of "ip-address" under "node_modules/ip-address"
-    Then the version should not equal "10.1.0"
+    Then every installed copy of "ip-address" should be at least "10.4.0"
 
   Scenario: undici is patched to at least 7.29.0
     Given I read the package-lock.json
@@ -47,3 +41,7 @@ Feature: Dependency security version checks
     Given I read the package-lock.json
     When I look up the version of "basic-ftp" under "node_modules/basic-ftp"
     Then the version should be at least "6.2.4"
+
+  Scenario: Browser tooling does not install extract-zip
+    Given I read the package-lock.json
+    Then the lockfile should contain no installation of "extract-zip"
