@@ -43,3 +43,22 @@ Then('the version should not equal {string}', function (this: UnitWorld, badVers
   expect(this.result.version, 'version not found in lock file').to.not.be.null;
   expect(this.result.version).to.not.equal(badVersion);
 });
+
+function installedPaths(packages: Record<string, unknown>, name: string): string[] {
+  const location = `node_modules/${name}`;
+  return Object.keys(packages).filter(path => path === location || path.endsWith(`/${location}`));
+}
+
+Then('the lockfile should contain no installation of {string}', function (this: UnitWorld, name: string) {
+  expect(installedPaths(this.result.lockfile.packages, name)).to.deep.equal([]);
+});
+
+Then('every installed copy of {string} should be at least {string}', function (this: UnitWorld, name: string, min: string) {
+  const packages = this.result.lockfile.packages;
+  for (const path of installedPaths(packages, name)) {
+    const version = packages[path].version;
+    expect(version, path).to.be.a('string');
+    const order = compareVersions(version, min);
+    expect(order > 0 || (order === 0 && !version.split('+')[0].includes('-')), path).to.equal(true);
+  }
+});
