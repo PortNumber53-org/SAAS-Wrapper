@@ -42,6 +42,16 @@ Feature: Dependency security version checks
     When I look up the version of "basic-ftp" under "node_modules/basic-ftp"
     Then the version should be at least "6.2.4"
 
+  Scenario: sharp is patched to at least 0.35.4
+    Given I read the package-lock.json
+    When I look up the version of "sharp" under "node_modules/sharp"
+    Then the version should be at least "0.35.4"
+
+  Scenario: sharp is not the vulnerable 0.35.0
+    Given I read the package-lock.json
+    When I look up the version of "sharp" under "node_modules/sharp"
+    Then the version should not equal "0.35.0"
+
   Scenario: Browser tooling does not install extract-zip
     Given I read the package-lock.json
     Then the lockfile should contain no installation of "extract-zip"
