@@ -17,10 +17,10 @@ Feature: Dependency security version checks
     Given I read the package-lock.json
     Then every installed copy of "ip-address" should be at least "10.4.0"
 
-  Scenario: undici is patched to at least 7.29.0
+  Scenario: undici is patched to at least 8.12.2
     Given I read the package-lock.json
     When I look up the version of "undici" under "node_modules/undici"
-    Then the version should be at least "7.29.0"
+    Then the version should be at least "8.12.2"
 
   Scenario: undici is not the vulnerable 7.18.2
     Given I read the package-lock.json
