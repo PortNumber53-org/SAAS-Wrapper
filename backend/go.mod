@@ -1,12 +1,12 @@
 module github.com/yourorg/saas-wrapper-backend
 
-go 1.25.0
+go 1.26.0
 
 require (
 	github.com/golang-migrate/migrate/v4 v4.19.1
 	github.com/google/uuid v1.6.0
 	github.com/lib/pq v1.10.9
-	golang.org/x/image v0.41.0
+	golang.org/x/image v0.49.0
 )
 
 require (
